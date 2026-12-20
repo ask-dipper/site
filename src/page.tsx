@@ -62,6 +62,9 @@ function Footer(): ReactNode {
           >
             License
           </a>
+          <a href="/privacy" className={cn("rounded-[4px] hover:text-foreground", FOCUS)}>
+            Privacy
+          </a>
         </nav>
       </div>
     </footer>

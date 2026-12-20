@@ -1,6 +1,7 @@
 // askdipper.com's one piece of server code. Cloudflare serves the page from dist/ and sends only
 // /api/ here (wrangler.jsonc). It keeps what people send with the "Get in touch" form in D1, and
-// nothing else about them: no IP address and no browser details.
+// nothing else about them: no IP address and no browser details. Each morning it deletes entries
+// older than 12 months.
 import { FIELD_LIMITS, TRAP_FIELD } from "../src/interest-fields.ts";
 
 const FORM_PATH = "/api/interest";
@@ -15,6 +16,10 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/u;
  * terminal that later lists what people sent. Line breaks stay.
  */
 const UNSAFE = /[\u0000-\u0009\u000B-\u001F\u007F-\u009F\u200E\u200F\u202A-\u202E\u2066-\u2069]/gu;
+
+/** The privacy page promises entries are deleted 12 months after they were sent. */
+const FORGET_OLD = `DELETE FROM interest
+  WHERE sent_at < strftime('%Y-%m-%dT%H:%M:%SZ', 'now', '-12 months')`;
 
 const HEADERS = { "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" } as const;
 
@@ -140,5 +145,9 @@ export default {
       }
       throw error;
     }
+  },
+
+  async scheduled(_controller, env): Promise<void> {
+    await env.DB.prepare(FORGET_OLD).run();
   },
 } satisfies ExportedHandler<Env>;

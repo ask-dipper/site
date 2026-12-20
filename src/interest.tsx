@@ -5,7 +5,7 @@ import { useId, useState, type FormEvent, type ReactNode } from "react";
 import { Bird } from "./bird.tsx";
 import { cn } from "./cn.ts";
 import { FIELD_LIMITS, TRAP_FIELD } from "./interest-fields.ts";
-import { H2, INK, LEDE, SPACE, WRAP, useAnchors } from "./parts.tsx";
+import { FOCUS, H2, INK, LEDE, SPACE, WRAP, useAnchors } from "./parts.tsx";
 
 const STEPS: readonly { readonly title: string; readonly text: string }[] = [
   {
@@ -169,7 +169,18 @@ function InterestForm(): ReactNode {
         >
           {status.kind === "sending" ? "Sending…" : "Send"}
         </button>
-        <p className="text-[12.5px] text-fg-3">We’ll only use this to reply to you.</p>
+        <p className="text-[12.5px] text-fg-3">
+          We’ll only use this to reply to you.{" "}
+          <a
+            href="/privacy"
+            className={cn(
+              "rounded-[4px] underline underline-offset-[0.2em] hover:text-foreground",
+              FOCUS,
+            )}
+          >
+            Privacy
+          </a>
+        </p>
       </div>
       {failed ? (
         <p id={errorId} role="alert" className="text-[13px] font-semibold text-bad">
