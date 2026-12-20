@@ -1,6 +1,7 @@
 # Cloudflare applies these to every file it serves from dist/. The page runs its own script and,
 # for Cloudflare Web Analytics, Cloudflare's beacon. React writes a few style attributes, which
-# style-src-attr allows; style sheets and fonts still come only from the site.
+# style-src-attr allows; style sheets and fonts still come only from the site. Pages keep
+# Cloudflare's default caching, which checks for a newer version on each visit.
 /*
   Content-Security-Policy: default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; connect-src https://cloudflareinsights.com; img-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; font-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
   Strict-Transport-Security: max-age=86400
