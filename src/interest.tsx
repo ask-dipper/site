@@ -35,6 +35,9 @@ function failure(status: number): string {
   if (status === 400) {
     return "Check the email address and send it again.";
   }
+  if (status === 503) {
+    return "We couldn’t save that just now. Try again in a few minutes.";
+  }
   return "That didn’t send. Try again in a minute.";
 }
 
@@ -87,11 +90,21 @@ function Label({
   );
 }
 
+/** Takes focus when it replaces the form, so a keyboard or screen reader lands on the thanks. */
 function Sent(): ReactNode {
+  const focus = (heading: HTMLHeadingElement | null): void => {
+    heading?.focus();
+  };
   return (
-    <div role="status" className="flex flex-col items-start gap-4 py-6">
+    <div className="flex flex-col items-start gap-4 py-6">
       <Bird size={56} blinks />
-      <p className="text-[20px] font-bold tracking-[-0.02em]">Thanks, we’ll be in touch</p>
+      <h3
+        ref={focus}
+        tabIndex={-1}
+        className="rounded-[4px] text-[20px] font-bold tracking-[-0.02em] focus:outline-none"
+      >
+        Thanks, we’ll be in touch
+      </h3>
       <p className="text-[14px] leading-relaxed text-fg-2">We’ll reply to the email you gave us.</p>
     </div>
   );
