@@ -39,7 +39,7 @@ pnpm release               # builds, then uploads to askdipper.com
 ```
 
 Cloudflare keeps earlier versions. To go back, run `pnpm exec wrangler rollback`. The Worker
-first served a placeholder page, whose files and notes are in `~/.dipper/hosting-notes/askdipper-root`.
+first served a placeholder page, which stays in its version history.
 A separate Cloudflare rule, `askdipper_root_https`, sends plain HTTP to HTTPS. It isn't part of
 this repo, and nothing here changes it.
 
