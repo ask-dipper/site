@@ -1,0 +1,13 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // askdipper.com is static files: Cloudflare serves dist/ with the headers in public/_headers,
+  // and runs no Worker code.
+  "name": "askdipper-site",
+  "compatibility_date": "2026-12-10",
+  "assets": {
+    "directory": "./dist",
+  },
+  "routes": [{ "pattern": "askdipper.com", "custom_domain": true }],
+  "workers_dev": false,
+  "preview_urls": false,
+}
