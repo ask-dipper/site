@@ -1,13 +1,17 @@
 // askdipper.com: a landing page that introduces Dipper as a data team in one tool, for ecommerce
-// and direct-to-consumer brands. One sky runs behind the whole page, morning at the top and dusk
-// at the bottom, with a paler noon sky between. The sample numbers are Acme's, the made-up brand in
+// and direct-to-consumer brands. After the team, the page follows them through a Monday, so one
+// sky runs behind the whole page, morning at the top and dusk at the bottom, with a paler noon sky
+// between. The sample numbers are Acme's, the made-up brand in
 // Dipper's own fixtures.
 import type { ReactNode } from "react";
 import { Build } from "./build.tsx";
 import { cn } from "./cn.ts";
 import { Hero, TopBar } from "./hero.tsx";
 import { AnchorScope, FOCUS, GITHUB, WRAP, useAnchors } from "./parts.tsx";
-import { Closing, Data, Numbers, Overview, Review } from "./sections.tsx";
+import { Questions } from "./faq.tsx";
+import { Interest } from "./interest.tsx";
+import { Data, Numbers, Review } from "./sections.tsx";
+import { Team } from "./team.tsx";
 import { Why } from "./why.tsx";
 
 /**
@@ -45,7 +49,7 @@ function Footer(): ReactNode {
           <a
             href={GITHUB}
             target="_blank"
-            rel="noreferrer"
+            rel="noopener"
             className={cn("rounded-[4px] hover:text-foreground", FOCUS)}
           >
             GitHub
@@ -53,7 +57,7 @@ function Footer(): ReactNode {
           <a
             href={`${GITHUB}/blob/main/LICENSE`}
             target="_blank"
-            rel="noreferrer"
+            rel="noopener"
             className={cn("rounded-[4px] hover:text-foreground", FOCUS)}
           >
             License
@@ -76,13 +80,14 @@ function Page(): ReactNode {
       <TopBar />
       <main>
         <Hero />
-        <Overview />
+        <Team />
         <Data />
-        <Numbers />
         <Review />
+        <Numbers />
         <Why />
         <Build />
-        <Closing />
+        <Questions />
+        <Interest />
       </main>
       <Footer />
     </div>

@@ -21,7 +21,7 @@ import {
   FOCUS,
   Figure,
   GITHUB,
-  GitHubButton,
+  InkLink,
   LEDE,
   QuietButton,
   Suggestions,
@@ -42,6 +42,31 @@ function useScrolled(): boolean {
     onScroll,
     () => window.scrollY > 8,
     () => false,
+  );
+}
+
+/** A quiet link in the top bar, hidden on a phone where only the bar's button fits. */
+function NavLink({
+  href,
+  external = false,
+  children,
+}: {
+  readonly href: string;
+  readonly external?: boolean;
+  readonly children: ReactNode;
+}): ReactNode {
+  return (
+    <a
+      href={href}
+      {...(external ? { target: "_blank", rel: "noopener" } : {})}
+      className={cn(
+        "hidden h-10 items-center gap-1 rounded-full px-3.5 text-[14px] font-semibold text-fg-2 transition-colors duration-150 hover:bg-hover hover:text-foreground md:inline-flex",
+        FOCUS,
+      )}
+    >
+      {children}
+      {external ? <ArrowUpRightIcon aria-hidden="true" className="size-4 text-fg-3" /> : null}
+    </a>
   );
 }
 
@@ -68,26 +93,19 @@ export function TopBar(): ReactNode {
           <span className="text-[20px] font-extrabold tracking-[-0.02em]">Dipper</span>
         </a>
         <nav aria-label="Main" className="ml-auto flex items-center gap-1">
-          <a
-            href={`#${anchor("how")}`}
-            className={cn(
-              "hidden h-10 items-center rounded-full px-4 text-[14px] font-semibold text-fg-2 transition-colors duration-150 hover:bg-hover hover:text-foreground sm:inline-flex",
-              FOCUS,
-            )}
-          >
-            How it works
-          </a>
-          <a
-            href={GITHUB}
-            target="_blank"
-            rel="noopener"
-            className={cn(
-              "inline-flex h-10 items-center gap-1.5 rounded-full border border-line-strong px-4 text-[14px] font-semibold transition-colors duration-150 hover:bg-hover",
-              FOCUS,
-            )}
-          >
+          <NavLink href={`#${anchor("how")}`}>How it works</NavLink>
+          <NavLink href={`#${anchor("questions")}`}>Questions</NavLink>
+          <NavLink href={GITHUB} external>
             GitHub
-            <ArrowUpRightIcon aria-hidden="true" className="size-4 text-fg-3" />
+          </NavLink>
+          <a
+            href={`#${anchor("try")}`}
+            className={cn(
+              "ml-2 inline-flex h-10 items-center rounded-full border border-line-strong px-4 text-[14px] font-semibold transition-colors duration-150 hover:bg-hover",
+              FOCUS,
+            )}
+          >
+            Get in touch
           </a>
         </nav>
       </div>
@@ -316,7 +334,7 @@ export function Hero(): ReactNode {
             direct-to-consumer brands.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-2">
-            <GitHubButton />
+            <InkLink href={`#${anchor("try")}`}>Get in touch</InkLink>
             <QuietButton href={`#${anchor("how")}`}>
               How it works
               <ArrowDownIcon aria-hidden="true" className="size-4" />

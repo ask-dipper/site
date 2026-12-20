@@ -1,13 +1,14 @@
-// The data scientist's section of the askdipper.com page: a driver tree on a dashboard that
-// splits last week's online net revenue into the numbers that made it. It looks like Dipper's own
+// The data scientist's part of the Monday: a driver tree on a dashboard that splits last week's
+// online net revenue into the numbers that made it. It looks like Dipper's own
 // driver tree without its controls. Driver trees live on dashboards,
 // so the picture is a dashboard, and the statistics check that tells a real change from an
 // ordinary week is in the words beside it.
 import { ArrowDownIcon, ArrowUpIcon, NetworkIcon, XIcon } from "lucide-react";
-import type { ReactNode } from "react";
+import { useId, type ReactNode } from "react";
 import { cn } from "./cn.ts";
 import { DRIVERS, type Driver } from "./data.ts";
-import { CARD, JobSection } from "./parts.tsx";
+import { CARD, H2, Ledes, Scene } from "./parts.tsx";
+import { Signed } from "./team.tsx";
 
 function Change({ change }: { readonly change: number }): ReactNode {
   const up = change >= 0;
@@ -179,39 +180,47 @@ function Outline(): ReactNode {
 }
 
 export function Why(): ReactNode {
+  const titleId = useId();
   return (
-    <JobSection
-      id="why"
-      role="Data scientist"
-      title="Find out why a number moved"
-      lede={[
-        "Dipper can split revenue into the numbers behind it, like visits and conversion rate, and show which one moved.",
-        "Ask why a number changed and it checks whether the change is bigger than a normal week’s ups and downs before it answers.",
-      ]}
-    >
-      <div className={cn(CARD, "p-6 sm:p-8")}>
-        <div className="flex items-center gap-3">
-          <span className="grid size-9 shrink-0 place-items-center rounded-control bg-sunken text-fg-2">
-            <NetworkIcon aria-hidden="true" className="size-4" />
-          </span>
-          <div className="flex min-w-0 flex-col">
-            <span className="text-[18px] leading-tight font-semibold tracking-[-0.02em]">
-              Online revenue drivers
+    <Scene id="why" titleId={titleId}>
+      <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-16">
+        <div className="lg:order-last">
+          <Signed id="why" />
+          <h2 id={titleId} className={cn(H2, "mt-6")}>
+            Find out why a number moved
+          </h2>
+          <Ledes
+            className="mt-5"
+            text={[
+              "Dipper can split revenue into the numbers behind it, like visits and conversion rate, and show which one moved.",
+              "Ask why a number changed, and it checks whether the change is bigger than a normal week’s ups and downs before it answers.",
+            ]}
+          />
+        </div>
+        <div className={cn(CARD, "p-6 sm:p-8")}>
+          <div className="flex items-center gap-3">
+            <span className="grid size-9 shrink-0 place-items-center rounded-control bg-sunken text-fg-2">
+              <NetworkIcon aria-hidden="true" className="size-4" />
             </span>
-            <span className="text-[12.5px] text-fg-3">Last week against the week before</span>
+            <div className="flex min-w-0 flex-col">
+              <span className="text-[18px] leading-tight font-semibold tracking-[-0.02em]">
+                Online revenue drivers
+              </span>
+              <span className="text-[12.5px] text-fg-3">Last week against the week before</span>
+            </div>
           </div>
+          <div className="mt-6">
+            <Tree />
+            <Outline />
+          </div>
+          <p className="mt-6 border-t border-line-faint pt-5 text-[14px] leading-relaxed text-pretty text-fg-2">
+            <span className="font-semibold text-foreground">
+              Most of the rise came from conversion rate.
+            </span>{" "}
+            The jump is bigger than its usual week-to-week swing, so it’s unlikely to be chance.
+          </p>
         </div>
-        <div className="mt-6">
-          <Tree />
-          <Outline />
-        </div>
-        <p className="mt-6 border-t border-line-faint pt-5 text-[14px] leading-relaxed text-pretty text-fg-2">
-          <span className="font-semibold text-foreground">
-            Most of the rise came from conversion rate.
-          </span>{" "}
-          The jump is bigger than its usual week-to-week swing, so it’s unlikely to be chance.
-        </p>
       </div>
-    </JobSection>
+    </Scene>
   );
 }

@@ -1,6 +1,5 @@
 // Shared pieces of the askdipper.com page: the one column every section lines up to, the
-// section layout, the buttons, the chat bubble, and the row of things to try.
-import { ArrowUpRightIcon } from "lucide-react";
+// scene layout, the buttons, the chat bubble, and the row of things to try.
 import { createContext, use, useId, type ReactNode } from "react";
 import { cn } from "./cn.ts";
 
@@ -37,19 +36,21 @@ export const FOCUS =
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
 
 /** The one filled button of a view (DESIGN.md: at most one Ink button per view). */
-export function GitHubButton(): ReactNode {
+export const INK = cn(
+  "inline-flex h-11 items-center gap-2 rounded-full bg-foreground px-6 text-[14px] font-bold text-background transition-transform duration-150 motion-safe:hover:-translate-y-px motion-safe:active:translate-y-0",
+  FOCUS,
+);
+
+export function InkLink({
+  children,
+  href,
+}: {
+  readonly children: ReactNode;
+  readonly href: string;
+}): ReactNode {
   return (
-    <a
-      href={GITHUB}
-      target="_blank"
-      rel="noopener"
-      className={cn(
-        "inline-flex h-11 items-center gap-2 rounded-full bg-foreground px-6 text-[14px] font-bold text-background transition-transform duration-150 motion-safe:hover:-translate-y-px motion-safe:active:translate-y-0",
-        FOCUS,
-      )}
-    >
-      View on GitHub
-      <ArrowUpRightIcon aria-hidden="true" className="size-4" />
+    <a href={href} className={INK}>
+      {children}
     </a>
   );
 }
@@ -74,47 +75,41 @@ export function QuietButton({
   );
 }
 
-/**
- * One job of a data team: who usually does it, what Dipper does instead, and one picture of it.
- * Words on the left and the picture on the right, the same in every section. The words start at
- * the top of the picture and stay in view while a tall picture scrolls past. A lede with two
- * ideas can come as a list, one paragraph each.
- */
-export function JobSection({
+/** One part of the Monday: a section the team's links jump to, laid out by the scene itself. */
+export function Scene({
   id,
-  role,
-  title,
-  lede,
+  titleId,
   children,
 }: {
   readonly id: string;
-  readonly role: string;
-  readonly title: string;
-  readonly lede: string | readonly string[];
+  readonly titleId: string;
   readonly children: ReactNode;
 }): ReactNode {
   const anchor = useAnchors();
-  const paragraphs = typeof lede === "string" ? [lede] : lede;
-  const titleId = useId();
   return (
     <section id={anchor(id)} aria-labelledby={titleId} className={cn(WRAP, SPACE, "scroll-mt-4")}>
-      <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,6fr)_minmax(0,7fr)] lg:gap-16">
-        <div className="lg:sticky lg:top-28">
-          <p className="text-[13px] font-semibold text-fg-2">{role}</p>
-          <h2 id={titleId} className={cn(H2, "mt-3")}>
-            {title}
-          </h2>
-          <div className="mt-5 flex max-w-[44ch] flex-col gap-4">
-            {paragraphs.map((text) => (
-              <p key={text} className={LEDE}>
-                {text}
-              </p>
-            ))}
-          </div>
-        </div>
-        <div className="min-w-0">{children}</div>
-      </div>
+      {children}
     </section>
+  );
+}
+
+/** A scene's lede, one paragraph per idea. */
+export function Ledes({
+  text,
+  className,
+}: {
+  readonly text: string | readonly string[];
+  readonly className?: string;
+}): ReactNode {
+  const paragraphs = typeof text === "string" ? [text] : text;
+  return (
+    <div className={cn("flex max-w-[46ch] flex-col gap-4", className)}>
+      {paragraphs.map((each) => (
+        <p key={each} className={LEDE}>
+          {each}
+        </p>
+      ))}
+    </div>
   );
 }
 

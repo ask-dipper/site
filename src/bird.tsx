@@ -61,6 +61,10 @@ interface BirdProps {
   readonly followsPointer?: boolean;
   /** Blinks once while a parent marked `group/bird` is hovered, as a query card's signature does. */
   readonly blinksOnHover?: boolean;
+  /** The fill class for the head and beak. Dipper's own bird wears the accent color. */
+  readonly tone?: string;
+  /** Something the bird wears or holds, drawn on the same canvas so it moves with the head. */
+  readonly wear?: ReactNode;
   readonly className?: string;
 }
 
@@ -173,6 +177,7 @@ function useBird(props: BirdProps) {
 
 export function Bird(props: BirdProps): ReactNode {
   const { size, working, blinks, follow, hoverBlink, name, className } = useBird(props);
+  const { tone = "fill-brand", wear } = props;
   const { svg, head, pupil } = useFollowPointer(follow, size);
   const start = useStart(working || blinks, size);
   return (
@@ -203,8 +208,8 @@ export function Bird(props: BirdProps): ReactNode {
         className={working ? BODY : follow ? "origin-[42px_50px] transform-view" : undefined}
         style={start}
       >
-        <polygon points={MARK.beak} className="fill-brand" />
-        <circle {...MARK.center} r={MARK.head} className="fill-brand" />
+        <polygon points={MARK.beak} className={tone} />
+        <circle {...MARK.center} r={MARK.head} className={tone} />
         <g className={eyeLook(working, blinks, hoverBlink)} style={start} data-bird-eye>
           <circle {...MARK.center} r={MARK.eye} className="fill-bird-eye" />
           <circle
@@ -215,6 +220,7 @@ export function Bird(props: BirdProps): ReactNode {
             style={start}
           />
         </g>
+        {wear}
       </g>
     </svg>
   );

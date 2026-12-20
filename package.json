@@ -9,10 +9,12 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build && vite build --ssr src/server.tsx --outDir build/server && node scripts/prerender.ts",
-    "check": "tsc -p . && prettier --check .",
+    "check": "pnpm types && tsc -p . && tsc -p worker && prettier --check .",
     "fix": "prettier --write .",
-    "preview": "pnpm build && wrangler dev",
-    "release": "pnpm build && wrangler deploy"
+    "preview": "pnpm build && wrangler d1 migrations apply askdipper-interest --local && wrangler dev",
+    "release": "pnpm build && wrangler d1 migrations apply askdipper-interest --remote && wrangler deploy",
+    "types": "wrangler types worker/worker-configuration.d.ts",
+    "interest": "wrangler d1 execute askdipper-interest --remote --command \"SELECT sent_at, email, brand, note FROM interest ORDER BY id DESC LIMIT 50\""
   },
   "dependencies": {
     "@fontsource-variable/plus-jakarta-sans": "5.3.0",

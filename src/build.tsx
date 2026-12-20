@@ -1,4 +1,4 @@
-// The BI developer's section of the askdipper.com page: one card with three versions, a
+// The BI developer's part of the Monday: one card with three versions, a
 // dashboard, a spreadsheet, and a custom tool, each made from something a person asked for. The
 // row at the card's foot switches between them, the same way the first card's questions do.
 import { ChartLineIcon, CheckIcon, PackageIcon, SheetIcon, type LucideIcon } from "lucide-react";
@@ -13,7 +13,8 @@ import {
   formatThousands,
   formatWholeMoney,
 } from "./data.ts";
-import { Asked, CARD, FOCUS, JobSection, Suggestions } from "./parts.tsx";
+import { Asked, CARD, FOCUS, H2, Ledes, Scene, Suggestions } from "./parts.tsx";
+import { Signed } from "./team.tsx";
 
 const GROWTH = `${String(FORECAST.growth)}%`;
 
@@ -368,30 +369,40 @@ type Kind = (typeof KINDS)[number]["id"];
 
 export function Build(): ReactNode {
   const [kind, setKind] = useState<Kind>("dashboard");
+  const titleId = useId();
   return (
-    <JobSection
-      id="build"
-      role="BI developer"
-      title="Describe it and Dipper builds it"
-      lede="Ask for a dashboard and Dipper drafts it, so you can check it before you publish. It builds spreadsheets with live sales numbers too, and custom tools like a reorder planner when a dashboard won’t do."
-    >
-      <div className={cn(CARD, "overflow-hidden")}>
-        {/* Every version sits in the same cell, so the card keeps the height of the tallest. */}
-        <div className="grid p-6 *:col-start-1 *:row-start-1 sm:p-8">
-          {KINDS.map(({ id, Panel }) => (
-            <div
-              key={id}
-              inert={id !== kind}
-              className={cn(
-                id === kind ? "visible animate-row-in motion-reduce:animate-none" : "invisible",
-              )}
-            >
-              <Panel />
-            </div>
-          ))}
+    <Scene id="build" titleId={titleId}>
+      <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
+        <div className="lg:sticky lg:top-28">
+          <Signed id="build" />
+          <h2 id={titleId} className={cn(H2, "mt-6")}>
+            Describe it and Dipper builds it
+          </h2>
+          <Ledes
+            className="mt-5"
+            text="Ask for a dashboard and Dipper drafts it, so you can check it before you publish. It builds spreadsheets with live sales numbers too, and custom tools like a reorder planner when a dashboard won’t do."
+          />
         </div>
-        <Suggestions label="Ask for a" options={KINDS} chosen={kind} onChoose={setKind} />
+        <div className="min-w-0">
+          <div className={cn(CARD, "overflow-hidden")}>
+            {/* Every version sits in the same cell, so the card keeps the height of the tallest. */}
+            <div className="grid p-6 *:col-start-1 *:row-start-1 sm:p-8">
+              {KINDS.map(({ id, Panel }) => (
+                <div
+                  key={id}
+                  inert={id !== kind}
+                  className={cn(
+                    id === kind ? "visible animate-row-in motion-reduce:animate-none" : "invisible",
+                  )}
+                >
+                  <Panel />
+                </div>
+              ))}
+            </div>
+            <Suggestions label="Ask for a" options={KINDS} chosen={kind} onChoose={setKind} />
+          </div>
+        </div>
       </div>
-    </JobSection>
+    </Scene>
   );
 }

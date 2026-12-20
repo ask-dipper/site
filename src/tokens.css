@@ -77,6 +77,15 @@
   --theme-bird-eye: #ffffff;
   --theme-bird-pupil: #16181d;
 
+  /* What the data team's birds wear: a hard hat and a pencil in amber, glasses in the pupil's
+     color, a beret in coral, and a cap that stays clear of the sky in both modes. */
+  --theme-wear-amber: #e9a91f;
+  --theme-wear-amber-light: #f6cd63;
+  --theme-wear-wood: #f3d9b0;
+  --theme-wear-eraser: #e48a86;
+  --theme-wear-metal: #b9c0cc;
+  --theme-wear-cap: #2a2f3a;
+
   /* Filled buttons, and destructive ones. */
   --theme-primary: #1f2430;
   --theme-primary-foreground: #ffffff;
@@ -215,6 +224,8 @@
     --theme-shadow-card: 0 1px 2px rgb(0 0 0 / 0.3), 0 6px 20px rgb(0 0 0 / 0.25);
     --theme-shadow-pop: 0 4px 12px rgb(0 0 0 / 0.35), 0 16px 40px rgb(0 0 0 / 0.4);
     --theme-shadow-panel: -8px 0 24px rgb(0 0 0 / 0.3);
+
+    --theme-wear-cap: #a9b3c2;
   }
 }
 

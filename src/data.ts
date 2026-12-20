@@ -47,46 +47,72 @@ export const QUESTIONS: readonly { readonly id: QuestionId; readonly ask: string
   { id: "repeat", ask: "Are more orders coming from repeat customers?" },
 ];
 
-type JobId = "data" | "numbers" | "review" | "why" | "build";
+export type JobId = "data" | "review" | "numbers" | "why" | "build";
 
-/** The jobs a data team does, in the order the page shows them. */
-export const JOBS: readonly {
+export type Wear = "hard-hat" | "glasses" | "pencil" | "cap" | "beret";
+
+export interface Job {
   readonly id: JobId;
   readonly role: string;
   readonly job: string;
-  readonly text: string;
-}[] = [
+  /** When on a Monday the page shows this job being done. */
+  readonly time: string;
+  /** The fill class of this job's bird. */
+  readonly tone: string;
+  readonly wear: Wear;
+}
+
+/** The jobs a data team does, in the order of the day the page walks through. */
+export const JOBS: readonly Job[] = [
   {
     id: "data",
     role: "Data engineer",
     job: "Collects your data",
-    text: "Pulls in data from Shopify and the tools around it, and keeps it up to date.",
-  },
-  {
-    id: "numbers",
-    role: "Analytics engineer",
-    job: "Defines your numbers",
-    text: "Writes down what each number means, so everyone gets the same answer.",
+    time: "6:00 AM",
+    tone: "fill-team-ocean",
+    wear: "hard-hat",
   },
   {
     id: "review",
     role: "Analyst",
     job: "Answers your questions",
-    text: "Answers questions in plain words, and can write up last week every Monday.",
+    time: "7:00 AM",
+    tone: "fill-team-tangerine",
+    wear: "glasses",
+  },
+  {
+    id: "numbers",
+    role: "Analytics engineer",
+    job: "Defines your numbers",
+    time: "9:40 AM",
+    tone: "fill-team-forest",
+    wear: "pencil",
   },
   {
     id: "why",
     role: "Data scientist",
     job: "Explains what changed",
-    text: "Breaks a number into the numbers behind it and checks whether a change is real.",
+    time: "11:15 AM",
+    tone: "fill-team-grape",
+    wear: "cap",
   },
   {
     id: "build",
     role: "BI developer",
     job: "Builds what you ask for",
-    text: "Makes the dashboards and spreadsheets your team asks for, and custom tools when those aren’t enough.",
+    time: "3:30 PM",
+    tone: "fill-team-graphite",
+    wear: "beret",
   },
 ];
+
+export function jobOf(id: JobId): Job {
+  const job = JOBS.find((each) => each.id === id);
+  if (job === undefined) {
+    throw new Error(`No job ${id}.`);
+  }
+  return job;
+}
 
 export interface Driver {
   readonly name: string;

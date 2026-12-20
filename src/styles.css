@@ -348,6 +348,19 @@
   --color-brand-tint: var(--theme-accent-tint);
   --color-bird-eye: var(--theme-bird-eye);
   --color-bird-pupil: var(--theme-bird-pupil);
+  /* The data team's birds, one color each, and what they wear. */
+  --color-team-ocean: var(--theme-accent-ocean);
+  --color-team-forest: var(--theme-accent-forest);
+  --color-team-tangerine: var(--theme-accent-tangerine);
+  --color-team-grape: var(--theme-accent-grape);
+  --color-team-graphite: var(--theme-accent-graphite);
+  --color-team-coral: var(--theme-accent-coral);
+  --color-wear-amber: var(--theme-wear-amber);
+  --color-wear-amber-light: var(--theme-wear-amber-light);
+  --color-wear-wood: var(--theme-wear-wood);
+  --color-wear-eraser: var(--theme-wear-eraser);
+  --color-wear-metal: var(--theme-wear-metal);
+  --color-wear-cap: var(--theme-wear-cap);
   --color-good: var(--theme-good);
   --color-good-bg: var(--theme-good-bg);
   --color-bad: var(--theme-bad);
